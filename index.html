@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator - Themes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Default Theme (Ocean) */
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --bg-gradient-start: #667eea;
+            --bg-gradient-end: #764ba2;
+            --card-bg: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --input-border: #e0e0e0;
+            --input-focus: #667eea;
+            --button-shadow: rgba(102, 126, 234, 0.4);
+            --result-bg: #f8f9fa;
+            --accent-color: #667eea;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: all 0.5s ease;
+        }
+
+        .container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Theme Selector */
+        .theme-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .theme-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--input-border);
+            border-radius: 25px;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .theme-btn.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--input-border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: var(--card-bg);
+            color: var(--text-primary);
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--input-focus);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .color-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="color"] {
+            width: 50px;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--button-shadow);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .qr-result {
+            text-align: center;
+            padding: 30px;
+            background: var(--result-bg);
+            border-radius: 15px;
+            display: none;
+        }
+
+        .qr-result.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #qrcode {
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+        }
+
+        .download-btn:hover {
+            box-shadow: 0 10px 30px var(--button-shadow);
+        }
+
+        .type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .type-btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 10px;
+            background: var(--result-bg);
+            color: var(--text-secondary);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .type-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .type-btn:hover:not(.active) {
+            background: var(--input-border);
+        }
+
+        .input-section {
+            display: none;
+        }
+
+        .input-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .size-slider {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--input-border);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            cursor: pointer;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Theme-specific preview cards */
+        .theme-preview {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .theme-selector {
+                flex-wrap: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔳 QR Code Generator</h1>
+        <p class="subtitle">Choose a theme and create your QR code</p>
+
+        <!-- Theme Selector -->
+        <div class="theme-selector">
+            <button class="theme-btn active" onclick="setTheme('ocean')">🌊 Ocean</button>
+            <button class="theme-btn" onclick="setTheme('sunset')">🌅 Sunset</button>
+            <button class="theme-btn" onclick="setTheme('forest')">🌲 Forest</button>
+            <button class="theme-btn" onclick="setTheme('midnight')">🌙 Midnight</button>
+            <button class="theme-btn" onclick="setTheme('cherry')">🌸 Cherry</button>
+            <button class="theme-btn" onclick="setTheme('golden')">✨ Golden</button>
+            <button class="theme-btn" onclick="setTheme('neon')">💜 Neon</button>
+            <button class="theme-btn" onclick="setTheme('mint')">🌿 Mint</button>
+        </div>
+
+        <div class="type-selector">
+            <button class="type-btn active" onclick="switchType('url')">🔗 URL</button>
+            <button class="type-btn" onclick="switchType('text')">📝 Text</button>
+            <button class="type-btn" onclick="switchType('wifi')">📶 WiFi</button>
+            <button class="type-btn" onclick="switchType('email')">📧 Email</button>
+            <button class="type-btn" onclick="switchType('phone')">📱 Phone</button>
+        </div>
+
+        <!-- URL Input -->
+        <div id="url-section" class="input-section active">
+            <div class="input-group">
+                <label for="url-input">Website URL</label>
+                <input type="url" id="url-input" placeholder="https://example.com" value="https://kimi.com">
+            </div>
+        </div>
+
+        <!-- Text Input -->
+        <div id="text-section" class="input-section">
+            <div class="input-group">
+                <label for="text-input">Text Content</label>
+                <textarea id="text-input" placeholder="Enter your text here..."></textarea>
+            </div>
+        </div>
+
+        <!-- WiFi Input -->
+        <div id="wifi-section" class="input-section">
+            <div class="input-group">
+                <label for="wifi-ssid">Network Name (SSID)</label>
+                <input type="text" id="wifi-ssid" placeholder="WiFi Network Name">
+            </div>
+            <div class="input-group">
+                <label for="wifi-password">Password</label>
+                <input type="text" id="wifi-password" placeholder="WiFi Password">
+            </div>
+            <div class="input-group">
+                <label for="wifi-encryption">Encryption</label>
+                <select id="wifi-encryption">
+                    <option value="WPA">WPA/WPA2</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">No Password</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Email Input -->
+        <div id="email-section" class="input-section">
+            <div class="input-group">
+                <label for="email-address">Email Address</label>
+                <input type="email" id="email-address" placeholder="someone@example.com">
+            </div>
+            <div class="input-group">
+                <label for="email-subject">Subject</label>
+                <input type="text" id="email-subject" placeholder="Email Subject">
+            </div>
+            <div class="input-group">
+                <label for="email-body">Message</label>
+                <textarea id="email-body" placeholder="Email body text..."></textarea>
+            </div>
+        </div>
+
+        <!-- Phone Input -->
+        <div id="phone-section" class="input-section">
+            <div class="input-group">
+                <label for="phone-number">Phone Number</label>
+                <input type="tel" id="phone-number" placeholder="+1234567890">
+            </div>
+        </div>
+
+        <div class="options">
+            <div class="input-group">
+                <label>QR Color</label>
+                <div class="color-input">
+                    <input type="color" id="qr-color" value="#000000">
+                    <span>Foreground</span>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Background</label>
+                <div class="color-input">
+                    <input type="color" id="bg-color" value="#ffffff">
+                    <span>Background</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="slider-label">
+                <span>Size</span>
+                <span id="size-value">256px</span>
+            </div>
+            <input type="range" id="qr-size" class="size-slider" min="128" max="512" value="256" step="32" oninput="updateSizeLabel(this.value)">
+        </div>
+
+        <button onclick="generateQR()">Generate QR Code</button>
+
+        <div id="qr-result" class="qr-result">
+            <div id="qrcode"></div>
+            <button class="download-btn" onclick="downloadQR()">⬇️ Download QR Code</button>
+        </div>
+
+        <div class="footer">
+            Generated with QR Code Generator • Choose your favorite theme!
+        </div>
+    </div>
+
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <script>
+        const themes = {
+            ocean: {
+                primary: '#667eea',
+                secondary: '#764ba2',
+                bgStart: '#667eea',
+                bgEnd: '#764ba2'
+            },
+            sunset: {
+                primary: '#f093fb',
+                secondary: '#f5576c',
+                bgStart: '#fa709a',
+                bgEnd: '#fee140'
+            },
+            forest: {
+                primary: '#11998e',
+                secondary: '#38ef7d',
+                bgStart: '#0ba360',
+                bgEnd: '#3cba92'
+            },
+            midnight: {
+                primary: '#434343',
+                secondary: '#000000',
+                bgStart: '#232526',
+                bgEnd: '#414345'
+            },
+            cherry: {
+                primary: '#ff6b6b',
+                secondary: '#feca57',
+                bgStart: '#ff9ff3',
+                bgEnd: '#feca57'
+            },
+            golden: {
+                primary: '#f39c12',
+                secondary: '#e74c3c',
+                bgStart: '#f1c40f',
+                bgEnd: '#e67e22'
+            },
+            neon: {
+                primary: '#b721ff',
+                secondary: '#21d4fd',
+                bgStart: '#8e2de2',
+                bgEnd: '#4a00e0'
+            },
+            mint: {
+                primary: '#00b09b',
+                secondary: '#96c93d',
+                bgStart: '#56ab2f',
+                bgEnd: '#a8e063'
+            }
+        };
+
+        let currentQR = null;
+
+        function setTheme(themeName) {
+            const theme = themes[themeName];
+            const root = document.documentElement;
+            
+            // Update CSS variables
+            root.style.setProperty('--primary', theme.primary);
+            root.style.setProperty('--secondary', theme.secondary);
+            root.style.setProperty('--bg-gradient-start', theme.bgStart);
+            root.style.setProperty('--bg-gradient-end', theme.bgEnd);
+            root.style.setProperty('--input-focus', theme.primary);
+            root.style.setProperty('--accent-color', theme.primary);
+            root.style.setProperty('--button-shadow', theme.primary + '66');
+            
+            // Update active button
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Regenerate QR if exists
+            if (document.getElementById('qr-result').classList.contains('active')) {
+                setTimeout(generateQR, 300);
+            }
+        }
+
+        function switchType(type) {
+            document.querySelectorAll('.type-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.input-section').forEach(section => section.classList.remove('active'));
+            document.getElementById(type + '-section').classList.add('active');
+        }
+
+        function updateSizeLabel(value) {
+            document.getElementById('size-value').textContent = value + 'px';
+        }
+
+        function getQRData() {
+            const activeType = document.querySelector('.type-btn.active').textContent.trim();
+            
+            switch(activeType) {
+                case '🔗 URL':
+                    return document.getElementById('url-input').value;
+                case '📝 Text':
+                    return document.getElementById('text-input').value;
+                case '📶 WiFi':
+                    const ssid = document.getElementById('wifi-ssid').value;
+                    const password = document.getElementById('wifi-password').value;
+                    const encryption = document.getElementById('wifi-encryption').value;
+                    return `WIFI:T:${encryption};S:${ssid};P:${password};;`;
+                case '📧 Email':
+                    const email = document.getElementById('email-address').value;
+                    const subject = document.getElementById('email-subject').value;
+                    const body = document.getElementById('email-body').value;
+                    return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                case '📱 Phone':
+                    return `tel:${document.getElementById('phone-number').value}`;
+                default:
+                    return '';
+            }
+        }
+
+        function generateQR() {
+            const data = getQRData();
+            if (!data) {
+                alert('Please enter some data to generate a QR code');
+                return;
+            }
+
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+            
+            const size = parseInt(document.getElementById('qr-size').value);
+            const color = document.getElementById('qr-color').value;
+            const bgColor = document.getElementById('bg-color').value;
+
+            currentQR = new QRCode(qrContainer, {
+                text: data,
+                width: size,
+                height: size,
+                colorDark: color,
+                colorLight: bgColor,
+                correctLevel: QRCode.CorrectLevel.M
+            });
+
+            document.getElementById('qr-result').classList.add('active');
+        }
+
+        function downloadQR() {
+            const qrCanvas = document.querySelector('#qrcode canvas');
+            if (qrCanvas) {
+                const link = document.createElement('a');
+                link.download = 'qrcode.png';
+                link.href = qrCanvas.toDataURL();
+                link.click();
+            }
+        }
+
+        window.onload = function() {
+            generateQR();
+        };
+    </script>
+</body>
+</html>
